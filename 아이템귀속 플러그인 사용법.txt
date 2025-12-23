@@ -1,0 +1,47 @@
+[플러그인 설치]
+1) JAR를 서버 plugins/ 폴더에 복사 → 서버 재시작
+2) 생성 파일: plugins/SoulboundItem/config.yml, messages.yml
+3) 콘솔 로그: "SoulboundItem enabled. MagicSpells hook: ..., Allowed items: N" 확인
+
+[권한]
+- 일반 유저: soulbound.use (기본 true)
+- 관리자: soulbound.admin (op)
+- 정책 제외 우회(선택): soulbound.bypass.exclusion
+
+[설정(config.yml) 핵심]
+- max-bound-per-player: 1  # 1인당 귀속 가능 개수
+- protection.*: true       # 드롭/이동/거래/복제 방지 토글
+- magicspells.enabled: true/false
+- magicspells.exclude-spell-items: true/false
+- allowed-items:           # 귀속 허용 화이트리스트 (Material)
+  - DIAMOND_SWORD
+  - NETHERITE_HELMET
+- format.lore: "§7[§b%player%§7]에게 귀속됨"
+- admin-force-droppable-seconds: 60
+
+[유저 명령어]
+- /아이템귀속        : 손 아이템을 자신에게 귀속 (허용 목록 포함 + 정책 제외 아님)
+- /아이템귀속정보    : 손 아이템 귀속 정보 확인
+- /아이템귀속해제    : 손 아이템 귀속 해제(소유자만)
+
+[관리자 명령어: /귀속관리 ...]
+- 해제 <닉네임>      : 대상의 귀속 아이템 일괄 해제(온라인만)
+- 드롭 <닉네임>      : N초 동안 해당 플레이어의 귀속 아이템 드롭 허용
+- 허용목록           : 귀속 허용 Material 목록 보기
+- 허용추가 <MATERIAL> : Material을 허용 목록에 추가 (예: DIAMOND_SWORD)
+- 허용추가            : 손에 든 아이템의 Material을 허용 목록에 추가
+- 허용제거 <MATERIAL> : 허용 목록에서 제거
+- 허용제거            : 손에 든 아이템의 Material을 허용 목록에서 제거
+
+[동작 보증 포인트]
+- 귀속 시 아이템 수량은 1로 고정, PDC에 UUID/닉네임/nonce 저장, Lore(Component) 추가
+- 사망 시 드롭되지 않고 인벤 유지
+- Q 드롭/컨테이너 이동/숫자키/오프핸드/드래그/수집/합치기/호퍼/거래 모두 차단
+- 관리자 드롭 허용 시간 동안만 드롭 가능
+
+[주의 사항]
+- 허용 목록에 없는 Material은 귀속 불가 (오퍼레이션 중 반드시 관리자가 목록 유지)
+- MagicSpells 아이템을 정책에서 제외하려면 isSpellItem 구현 필요
+- messages.yml 수정 시 키 누락/오탈자 → 기본 문구로 폴백
+- 다른 인벤/거래 관련 플러그인이 이벤트를 우선 처리할 수 있음 → 충돌 시 우선순위 조정 검토
+- 오프라인 대상 인벤 조작은 미지원(안전성 문제). 필요 시 별도 라이브러리 도입 고려

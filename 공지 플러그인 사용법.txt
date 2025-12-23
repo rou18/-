@@ -1,0 +1,38 @@
+[일반 공지]  ※ OP 또는 notice.use 권한 필요
+/공지 chat <메시지>       - 채팅에만 공지
+/공지 title <메시지>      - 타이틀 + 채팅
+/공지 subtitle <메시지>   - 서브타이틀 + 채팅
+/공지 bar <메시지>        - 액션바 + 채팅
+
+예시)
+/공지 chat 서버 재시작 예정입니다 (5분 후)
+/공지 title &e점검 안내
+/공지 subtitle &7곧 재접속 부탁드립니다
+/공지 bar &a감사합니다!
+
+[도움 요청]  ※ 플레이어 전용, 쿨타임 적용(기본 30초)
+/도움
+- 서버 전체 채팅에 도움 메시지 출력 + 사운드 재생
+
+[관리 명령]  ※ 콘솔 또는 OP 전용
+/공지 reload            - 설정(config.yml) 리로드
+
+# (선택) 외부 권한 플러그인 없이 특정 인원에게 권한 주기
+#  - PermService 내장 기능: notice.use 권한을 개인별로 부여/회수
+/공지 grant <닉네임>     - 해당 플레이어에게 notice.use 부여 (오프라인도 가능, 다음 접속 시 적용)
+/공지 revoke <닉네임>    - 권한 회수
+/공지 plist              - 현재 부여된 명단 표시
+
+[설정 파일 (plugins/NoticePlugin/config.yml)]
+AnnouncementTag: "&6[공지]&r"    # 채팅 앞 태그 색/스타일(& 코드 지원)
+TitleTiming:
+  fadeIn: 10                    # 틱(20틱=1초)
+  stay: 60                      # 기본 3초
+  fadeOut: 10
+HelpCommandCooldown: 30         # /도움 쿨타임(초)
+PermissionNode: "notice.use"    # /공지 권한 노드
+
+[주의]
+- 색/스타일 코드는 & 를 사용해도 자동 변환됨(예: &e, &l).
+- /도움은 플레이어만 사용 가능(콘솔/커맨드블록 불가).
+- /공지 reload, grant/revoke/plist 는 OP 또는 콘솔만 가능.
